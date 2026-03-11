@@ -24,3 +24,20 @@ jobs:
       - name: Push image to docker hub
         run: |
           docker push ssm0712/helm-github-cicd-project:v4
+
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+    
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+
+      - name: Setup Kubeconfig
+        run: |
+          mkdir -p $HOME/.kube
+          echo "${{ secrets.KUBECONFIG_DATA }}" > $HOME/.kube/config
+    
+      - name: Deploy using helm
+        run: |
+          helm upgrade --install auth-service-app ./auth-service
+
+      
