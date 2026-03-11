@@ -19,7 +19,7 @@ jobs:
     
       - name: Build image
         run: |
-          docker build -t ssm0712/helm-github-cicd-project:v4 .
+          docker build -t ssm0712/helm-github-cicd-project:v4 ./app
         
       - name: Push image to docker hub
         run: |
